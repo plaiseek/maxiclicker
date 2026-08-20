@@ -1,0 +1,290 @@
+% ============================================================
+%  TEMPLATE LATEX — Notice de médicament (format français)
+%  Inspiré de la notice Doliprane 500 mg
+%  Compiler avec : pdflatex notice_medicament.tex
+% ============================================================
+
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% ── Encodage & langue ─────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+
+
+\usepackage[fontsize=9pt]{fontsize}
+
+
+
+% ── Mise en page ──────────────────────────────────────────
+\usepackage[
+  top=1.5cm, bottom=1.5cm,
+  left=1.2cm, right=1.2cm,
+  columnsep=0.6cm
+]{geometry}
+
+% ── Typographie ───────────────────────────────────────────
+\usepackage{helvet}          % Police sans-serif proche d'Arial
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{setspace}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+
+% ── Couleurs ──────────────────────────────────────────────
+\usepackage[dvipsnames]{xcolor}
+\definecolor{sectionbg}{RGB}{30,30,100}   % bleu foncé des titres de section
+\definecolor{warningbg}{RGB}{255,255,200} % fond avertissement jaune pâle
+\definecolor{warningborder}{RGB}{180,140,0}
+
+% ── Boîtes & encadrés ─────────────────────────────────────
+\usepackage{mdframed}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+
+% Encadré de section (titre blanc sur fond bleu foncé)
+\newtcolorbox{sectionbox}{
+  colback=sectionbg,
+  coltext=white,
+  colframe=sectionbg,
+  fontupper=\bfseries\small,
+  boxrule=0pt,
+  arc=0pt,
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  before=\medskip,
+  after=\smallskip,
+}
+
+% Encadré d'avertissement (fond jaune pâle, bordure orange)
+\newtcolorbox{warningbox}{
+  colback=warningbg,
+  colframe=warningborder,
+  fontupper=\small\bfseries,
+  boxrule=1pt,
+  arc=0pt,
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  before=\smallskip,
+  after=\smallskip,
+}
+
+% Encadré informatif neutre (bordure simple)
+\newtcolorbox{infobox}{
+  colback=white,
+  colframe=black,
+  fontupper=\small,
+  boxrule=0.5pt,
+  arc=0pt,
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  before=\smallskip,
+  after=\smallskip,
+}
+
+% ── Listes compactes ──────────────────────────────────────
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=*,
+  topsep=2pt,
+  itemsep=1pt,
+  parsep=0pt,
+  label=--,
+}
+
+% ── En-tête & pied de page ────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\tiny \thepage}
+
+% ── Outils divers ─────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% ── Macro utilitaires ─────────────────────────────────────
+
+% Titre de sous-section souligné (ex: «Mises en garde»)
+\newcommand{\subsectitle}[1]{%
+  \medskip
+  \textbf{\underline{#1}}%
+  \smallskip\par
+}
+
+% Ligne de séparation légère
+\newcommand{\noticerule}{%
+  \vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\vspace{2pt}%
+}
+
+% ============================================================
+%  DÉBUT DU DOCUMENT
+% ============================================================
+\begin{document}
+
+% ── En-tête : nom du médicament (sur toute la largeur) ────
+\twocolumn[{%
+  \vspace{-1cm}
+  \begin{center}
+    {\fontsize{24}{28}\selectfont\textbf{MaxiClicker\textsuperscript{\textregistered}}}
+    \quad
+    {\fontsize{20}{22}\selectfont\textbf{95\,g}}\\[4pt]
+    {\large\scshape Effet Pavlov}
+    \hfill
+    {\large\textit{Laboratoire communautaire du Chenil}}\\[6pt]
+  \end{center}
+
+  % Encadré d'introduction (pleine largeur)
+  \begin{mdframed}[linewidth=1pt, innerleftmargin=6pt,
+                   innerrightmargin=6pt, innertopmargin=4pt,
+                   innerbottommargin=4pt]
+    \textbf{Veuillez lire attentivement cette notice avant d'utiliser ce dispositif car elle contient des informations importantes pour votre entrainement.}\\[3pt]
+    \vspace{-0.4cm}\begin{itemize}
+      \item Ce dispositif doit être utilisé en autoprescription, c'est-à-dire utilisé
+            sans consultation ni prescription d'une quelconque autorité institutionelle.
+      \item En cas de développement d'une dépendance, félicitations~: vous êtes un\textperiodcentered e puppy.
+      \item Cette notice est faite pour vous aider à bien utiliser ce dispositif~;
+            gardez-la, vous pourriez avoir besoin de la relire.
+    \end{itemize}
+    \medskip
+    \textbf{NE LAISSEZ PAS CE DISPOSITIF À LA PORTÉE DES PSYCHIATRES.}
+  \end{mdframed}
+
+  % Sommaire
+  \smallskip
+  \textbf{Dans cette notice~:}
+  \begin{enumerate}[leftmargin=*, label=\arabic*., topsep=1pt, itemsep=0pt]
+    \item Qu'est-ce que \textsc{MaxiClicker} 95\,g et dans quels cas
+          est-il utilisé~?
+    \item Quelles sont les informations à connaître avant de l'utiliser~?
+    \item Comment utiliser \textsc{MaxiClicker} 95\,g~?
+    \item Quels sont les effets indésirables éventuels~?
+    \item Comment conserver \textsc{MaxiClicker} 95\,g~?
+    \item Informations supplémentaires.
+  \end{enumerate}
+  \bigskip
+}]% fin du bloc pleine largeur
+
+% ============================================================
+%  SECTION 1
+% ============================================================
+\begin{sectionbox}
+  1.\ QU'EST-CE QUE MAXICLICKER 95\,g ET DANS QUELS CAS EST-IL UTILISÉ~?
+\end{sectionbox}
+
+Le \textsc{MaxiClicker}\textsuperscript{\textregistered} est un dispositif de stimulation auditive et tactile à usage communautaire imprimé en 3D. Il appartient à la classe des \textit{stimulateurs de conditionnement pavlovien} indiquée pour~:
+\begin{itemize}
+  \item L'entraînement au rappel et à l'obéissance du chat Twitch.
+  \item La gestion du stress par clics répétitifs (effet apaisant sur le\textperiodcentered a propriétaire).
+  \item L'aprivoisement de ``NewChatters'' (ultérieurement au Sniffa traditionnel).
+  \item Frimer en convention Furry.
+  \item \dots
+\end{itemize}
+
+\begin{warningbox}
+  Les dimensions du \textsc{MaxiClicker} le rendent particulièrement indiqué en substitution aux clickers génériques lorsque vos doigts véritables sont trop rembourrés pour ceux-ci. 
+\end{warningbox}
+
+% ============================================================
+%  SECTION 2
+% ============================================================
+\begin{sectionbox}
+  2.\ INFORMATIONS À CONNAÎTRE AVANT D'UTILISER MAXICLICKER 95\,g
+\end{sectionbox}
+
+\subsectitle{Mises en garde}
+
+Ne pas utiliser si vous êtes hypersensible aux bruits de clics répétitifs ou si vous vivez avec un chat (risque élevé de fuite du domicile).
+
+\subsectitle{Grossesse et allaitement}
+
+\textsc{MaxiClicker} peut être utilisé pendant la grossesse ainsi qu'au cours de l'allaitement.
+Demandez conseil à VeryBadBae pour ce second point.
+
+% ============================================================
+%  SECTION 3
+% ============================================================
+\begin{sectionbox}
+  3.\ COMMENT UTILISER MAXICLICKER 95\,g~?
+\end{sectionbox}
+
+\subsectitle{Posologie}
+
+\textbf{Aucune posologie dans la limite d'apparition d'effets indésirables (voir Section~4).}
+
+\textbf{Oubli de prise~:} doubler la dose suivante.
+
+\subsectitle{Mode d'administration}
+
+Positionez votre pouce sur le bouton noir texturé, appuyez jusqu'à l'obtention du clic principal puis relachez pour obtenir le clic secondaire.
+Malgré une méthode de fabrication avancée, la position verticale de votre pouce sur le bouton impacte la fréquence du clic principal.
+Si cela est important pour vous, veuillez conserver une méthode d'appui consistante.
+Le volume sonnore peut être diminué en réduisant légèrement la tension de la vis à l'envers du bouton ou en changeant ce dernier.
+
+% ============================================================
+%  SECTION 4
+% ============================================================
+\begin{sectionbox}
+  4.\ QUELS SONT LES EFFETS INDÉSIRABLES ÉVENTUELS~?
+\end{sectionbox}
+
+Ce produit est susceptible d'avoir des effets indésirables, bien que tout le monde n'y soit pas sujet.
+
+\begin{itemize}
+  \item \textit{Cas rares~:} surstimulation auditive, acouphènes. Veuillez respecter une distance minimale entre \textsc{MaxiClicker} et vos tympans pour éviter tout dommage.    
+  \item \textit{Exceptionnellement~:} tendinite de De Quervain (pouce et/ou poignet). Arrêtez immédiatement d'utiliser le \textsc{MaxiClicker} et baisez putain.
+\end{itemize}
+
+Signalez tout effet indésirable non mentionné dans cette notice à votre communauté de prédilection et assurez-vous du consentement et désir des personnes impliquées.
+
+% ============================================================
+%  SECTION 5
+% ============================================================
+\begin{sectionbox}
+  5.\ COMMENT CONSERVER MAXICLICKER 95\,g~?
+\end{sectionbox}
+
+Tenir hors de la portée et de la vue des psychiatres.
+
+Le \textsc{MaxiClicker} peut être sensible à la rouille, veuillez le conserver au sec et ne pas le couvrir de bave.
+
+
+% ============================================================
+%  SECTION 6
+% ============================================================
+\begin{sectionbox}
+  6.\ INFORMATIONS SUPPLÉMENTAIRES
+\end{sectionbox}
+
+\subsectitle{Composition}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \textbf{Principe actif~:} & Effet Pavlov \dotfill 6/7\,unités \\
+  \textbf{Excipients~:}       & Acier au carbone 65Mn \\
+  \textbf{Enveloppe~:}        & Acrylonitrile styrène acrylate, laiton \\
+\end{tabularx}
+
+\subsectitle{Présentation}
+
+Boîte de 2 (bleu et rouge).
+
+\subsectitle{Auteur\textperiodcentered ice\textperiodcentered s}
+
+Dr. PlaiSeek et le Laboratoire communautaire du Chenil\\
+
+
+\smallskip
+\textbf{Date d'approbation de la notice~: Mai\,2026.}
+
+\noticerule
+
+% ── Conseils sanitaires ───────────────────────────────────
+\subsectitle{QUE FAIRE EN CAS DE DYSFONCTIONNEMENT}
+
+\textbf{Contacter PlaiSeek ou toute personne ayant les moyens de réparer le dit \textsc{MaxiClicker}.}
+
+\subsectitle{QUE FAIRE}
+
+\textbf{La Révolution !}
+
+
+\end{document}
